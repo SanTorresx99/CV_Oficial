@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/devicon/2.16.0/devicon.min.css');
+
+:root {
+  --bg: #06080d;
+  --bg-card: #0d1017;
+  --bg-card-hover: #141820;
+  --accent: #00e5a0;
+  --accent-dim: #00e5a012;
+  --accent-mid: #00e5a040;
+  --accent-glow: #00e5a018;
+  --text: #e4e6ee;
+  --text-muted: #8489a0;
+  --text-dim: #4a4e64;
+  --border: #1a1e2e;
+  --amber: #ffb347;
+  --coral: #ff6b6b;
+  --sky: #64b5f6;
+  --violet: #b388ff;
+  --teal: #26c6da;
+  --lime: #c6ff00;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root { min-height: 100vh; }
+
+::selection { background: var(--accent-mid); color: var(--accent); }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent-mid); border-radius: 4px; }

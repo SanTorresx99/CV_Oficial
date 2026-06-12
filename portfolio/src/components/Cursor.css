@@ -1,0 +1,35 @@
+* { cursor: none !important; }
+
+.cursor-dot {
+  position: fixed; top: 0; left: 0; z-index: 99998;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent);
+  pointer-events: none;
+  transition: width .2s, height .2s, background .2s;
+  will-change: transform;
+}
+.cursor-dot.clicked {
+  width: 14px; height: 14px;
+  background: #fff;
+}
+.cursor-dot.hovered {
+  width: 6px; height: 6px;
+  background: var(--accent);
+}
+
+.cursor-ring {
+  position: fixed; top: 0; left: 0; z-index: 99997;
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1.5px solid var(--accent-mid);
+  pointer-events: none;
+  transition: width .25s, height .25s, border-color .25s, opacity .25s;
+  will-change: transform;
+}
+.cursor-ring.hovered {
+  width: 56px; height: 56px;
+  border-color: var(--accent);
+}
+.cursor-ring.clicked {
+  width: 60px; height: 60px;
+  opacity: 0;
+}

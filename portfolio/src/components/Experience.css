@@ -1,0 +1,115 @@
+.exp-section { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.exp-section.revealed { opacity: 1; transform: translateY(0); }
+
+.timeline { display: flex; flex-direction: column; gap: 0; }
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 28px 110px 1fr;
+  gap: 24px;
+  padding: 28px 20px;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  transition: background .3s, border-color .3s;
+  cursor: default;
+  opacity: 0; transform: translateX(-20px);
+}
+.exp-section.revealed .timeline-item {
+  opacity: 1; transform: translateX(0);
+  transition: opacity .5s ease var(--delay, 0s), transform .5s ease var(--delay, 0s),
+              background .3s, border-color .3s;
+}
+.timeline-item:nth-child(1) { --delay: 0.1s; }
+.timeline-item:nth-child(2) { --delay: 0.2s; }
+
+.timeline-item.active { background: var(--bg-card); }
+.timeline-item.highlighted { border-color: rgba(255,179,71,.1); }
+
+.tl-bar {
+  display: flex; flex-direction: column; align-items: center; padding-top: 6px;
+}
+.tl-dot {
+  width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0;
+  box-shadow: 0 0 12px currentColor;
+  transition: transform .3s;
+}
+.timeline-item.active .tl-dot { transform: scale(1.4); }
+.tl-line { flex: 1; width: 1px; background: var(--border); margin-top: 8px; min-height: 40px; }
+
+.tl-date { padding-top: 4px; }
+.tl-badge {
+  display: block; margin-top: 6px;
+  font-family: 'JetBrains Mono', monospace; font-size: 9px;
+  background: var(--accent-dim); color: var(--accent);
+  padding: 3px 8px; border-radius: 4px; letter-spacing: 1px;
+}
+
+.tl-content { position: relative; padding-left: 16px; }
+.tl-accent-bar {
+  position: absolute; left: 0; top: 6px; bottom: 6px;
+  width: 2px; border-radius: 2px; opacity: 0;
+  transition: opacity .3s;
+}
+.timeline-item.active .tl-accent-bar { opacity: 1; }
+
+.tl-title { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.tl-company { font-size: 13px; color: var(--accent); font-weight: 500; margin-bottom: 10px; }
+.tl-desc { font-size: 14px; color: var(--text-muted); line-height: 1.75; }
+.tl-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.tl-extra { margin-top: 16px; }
+
+/* ── Geo Feature ── */
+.geo-feature { margin-top: 4px; }
+
+.geo-toggle {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  background: rgba(0,229,160,.04); border: 1px solid rgba(0,229,160,.15);
+  border-radius: 10px; padding: 11px 16px;
+  color: var(--text); font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all .3s; text-align: left;
+}
+.geo-toggle:hover { background: rgba(0,229,160,.08); border-color: var(--accent-mid); }
+.geo-toggle.open { border-color: var(--accent-mid); background: rgba(0,229,160,.06); }
+
+.geo-toggle-ping {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent); flex-shrink: 0;
+  animation: geopulse 1.5s infinite;
+}
+@keyframes geopulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(0,229,160,.5); }
+  50% { box-shadow: 0 0 0 6px rgba(0,229,160,0); }
+}
+
+.geo-panel {
+  margin-top: 10px; padding: 18px;
+  background: rgba(0,229,160,.02); border: 1px solid rgba(0,229,160,.08);
+  border-radius: 12px;
+  animation: slideDown .3s ease;
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.geo-desc {
+  font-size: 13px; color: var(--text-muted); line-height: 1.75; margin-bottom: 14px;
+}
+.geo-desc strong { color: var(--text); font-weight: 600; }
+
+.geo-bullets {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px; margin-bottom: 16px;
+}
+.geo-bullet {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 12px; color: var(--text-muted); line-height: 1.5;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 12px;
+}
+
+@media (max-width: 700px) {
+  .timeline-item { grid-template-columns: 20px 1fr; gap: 12px; }
+  .tl-date { display: none; }
+  .geo-bullets { grid-template-columns: 1fr; }
+}
