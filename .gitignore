@@ -1,0 +1,17 @@
+# Claude Code
+.claude/
+
+# Dependencies
+portfolio/node_modules/
+
+# Build output
+portfolio/dist/
+
+# Environment
+.env
+.env.local
+.env*.local
+
+# OS
+.DS_Store
+Thumbs.db
